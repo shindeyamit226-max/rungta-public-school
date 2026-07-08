@@ -190,7 +190,7 @@ body::before {
 .nav {
   position: fixed;
   top: 0; left: 0; right: 0;
-  z-index: 9999;
+  z-index: 10001;
   padding: 16px 40px;
   display: flex;
   align-items: center;
@@ -238,6 +238,8 @@ body::before {
   display: flex;
   align-items: center;
   gap: 32px;
+  position: relative;
+  z-index: 10002;
 }
 .nav-links a {
   font-size: 0.85rem;
@@ -287,8 +289,9 @@ body::before {
   flex-direction: column;
   gap: 5px;
   cursor: pointer;
-  z-index: 10002;
+  z-index: 10003;
   padding: 8px;
+  position: relative;
 }
 .hamburger span {
   width: 24px; height: 2px;
@@ -303,17 +306,21 @@ body::before {
   .hamburger { display: flex; }
   .nav-links {
     position: fixed;
-    inset: 0;
+    top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(3,7,18,0.97);
     backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     gap: 28px;
     transform: translateX(100%);
-    transition: transform var(--transition-normal);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    z-index: 10002;
   }
   .nav-links.open { transform: translateX(0); }
-  .nav-links a { font-size: 1.2rem; }
+  .nav-links a { font-size: 1.2rem; padding: 12px 24px; }
+  .nav-cta { margin-top: 16px; }
 }
 
 /* ========== HERO ========== */
@@ -1366,7 +1373,7 @@ body::before {
 
 /* ========== FLOATING SPARKLES ========== */
 .sparkle-container {
-  position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden;
+  position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
 }
 .sparkle {
   position: absolute;
@@ -2287,6 +2294,13 @@ if (hamburger) {
   hamburger.addEventListener('click', function() {
     hamburger.classList.toggle('active');
     navLinks.classList.toggle('open');
+    document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+  });
+  hamburger.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      hamburger.click();
+    }
   });
 }
 
@@ -2314,6 +2328,7 @@ navLinks && navLinks.querySelectorAll('a').forEach(function(link) {
   link.addEventListener('click', function() {
     hamburger && hamburger.classList.remove('active');
     navLinks.classList.remove('open');
+    document.body.style.overflow = '';
   });
 });
 
